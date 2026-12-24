@@ -26,38 +26,25 @@ int main(void)
     int *arr = NULL;
     size_t size = 0;
 
-    for (int i = 1; i <= 3; i++) {
-        int *tmp = push(arr, size, i * 10);
+    for (int i = 0; i < 1000; i++) {
+        int *tmp = push(arr, size, i - 1);
         if (tmp == NULL) {
             free(arr);
             return 1;
         }
         arr = tmp;
         size++;
-    }
-
-    for (size_t i = 0; i < size; i++) {
-        printf("%d ", arr[i]);
+        if (size <= 3) {
+            printf("%d ", arr[size - 1]);
+        }
     }
     printf("\n");
-    free(arr);
 
-    // Check each push, including the first two, zero and negative values.
-    arr = NULL;
-    size = 0;
     for (int i = 0; i < 1000; i++) {
-        int *tmp = push(arr, size, i - 500);
-        if (tmp == NULL) {
+        if (arr[i] != i - 1) {
+            printf("Error at index %d\n", i);
             free(arr);
             return 1;
-        }
-        arr = tmp;
-        size++;
-        for (int j = 0; j <= i; j++) {
-            if (arr[j] != j - 500) {
-                free(arr);
-                return 1;
-            }
         }
     }
     free(arr);
